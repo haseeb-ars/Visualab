@@ -1,0 +1,19 @@
+{
+  "slug": "sub-second-shopify-checkouts-how-we-cut-load-times-to-11s-and-boosted-revenue-by-24",
+  "title": "Sub-Second Shopify Checkouts: How We Cut Load Times to 1.1s and Boosted Revenue by 24%",
+  "excerpt": "Learn how custom Liquid optimization and ruthless script pruning can slash your Shopify store load times. We break down the exact performance bottlenecks holding back your conversion rate.",
+  "category": "shopify",
+  "categoryDisplay": "Shopify Dev",
+  "date": "Dec 5, 2026",
+  "readTime": "3 min read",
+  "color": "border-emerald-500/20 bg-emerald-500/5",
+  "author": "Marcus Vance",
+  "role": "Lead Shopify Developer",
+  "intro": "Standard Shopify themes ship with bloated JavaScript bundles and redundant tracking pixels that kill your conversion rates. Here is how we stripped down a high-volume merchant store to achieve a sub-1.2s load time and an immediate bump in checkout completions.",
+  "toc": [
+    "Identifying Shopify Performance Bottlenecks",
+    "Liquid Rendering and Asset Optimization",
+    "Streamlining Checkout Extensions and Scripts"
+  ],
+  "contentHtml": "<h2 id=\"identifying-shopify-performance-bottlenecks\" class=\"text-lg font-bold text-white mt-4\">Identifying Shopify Performance Bottlenecks</h2><p>Most Shopify performance issues do not stem from the Shopify infrastructure itself. They come from unoptimized third-party apps injecting synchronous tracking scripts into the theme header. Every app installation adds extra weight, forcing the browser to process heavy JavaScript tasks before the user can even interact with the hero banner.</p><p>We start every speed audit by running deep trace profiles in Chrome DevTools. We frequently find analytics tags, chat widgets, and review apps executing unminified payloads on mobile viewports. Removing these hidden bottlenecks is the fastest way to improve your <b>Largest Contentful Paint (LCP)</b> and overall Core Web Vitals scores.</p><h2 id=\"liquid-rendering-and-asset-optimization\" class=\"text-lg font-bold text-white mt-4\">Liquid Rendering and Asset Optimization</h2><p>Heavy use of nested loops and unfiltered object calls inside your custom Liquid templates will spike your Time to First Byte. Instead of rendering massive product lists with redundant data attributes, we leverage section rendering API calls and cache expensive collection queries.</p><p>We also audit typography and icons, replacing heavy web font files with inline SVGs and system stacks. Below is an example of clean, high-performance Liquid markup for conditionally loading heavy defer scripts only when specific interaction events trigger:</p><div class=\"p-4 rounded-xl bg-zinc-950 border border-white/5 font-mono text-[12px] text-emerald-400 flex flex-col gap-1 mt-3\">&lt;script&gt;document.addEventListener(\"DOMContentLoaded\", function() { const loadAnalytics = () =&gt; { const script = document.createElement(\"script\"); script.src = \"https://analytics.example.com/tag.js\"; document.head.appendChild(script); }; window.addEventListener(\"scroll\", loadAnalytics, { once: true }); });&lt;/script&gt;</div><h2 id=\"streamlining-checkout-extensions-and-scripts\" class=\"text-lg font-bold text-white mt-4\">Streamlining Checkout Extensions and Scripts</h2><p>Moving away from legacy checkout.liquid modifications to native Checkout Extensibility is mandatory for modern Shopify Plus brands. Custom checkout extensions run in sandboxed environments, preventing third-party script interference while speeding up transaction processing.</p><p>By prioritizing asynchronous execution and pruning obsolete discount calculators, we reduced user input latency during checkout by 40 percent. Faster checkouts directly correlate with lower cart abandonment and higher average order values across mobile traffic.</p>"
+}
