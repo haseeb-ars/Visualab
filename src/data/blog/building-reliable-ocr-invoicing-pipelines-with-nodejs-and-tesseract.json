@@ -1,0 +1,19 @@
+{
+  "slug": "building-reliable-ocr-invoicing-pipelines-with-nodejs-and-tesseract",
+  "title": "Building Reliable OCR Invoicing Pipelines with Node.js and Tesseract",
+  "excerpt": "Stop wasting developer hours on manual invoice data entry. Learn how to construct an automated OCR pipeline that extracts, normalizes, and syncs financial records without breaking a sweat.",
+  "category": "ai",
+  "categoryDisplay": "AI Automation",
+  "date": "Dec 21, 2026",
+  "readTime": "3 min read",
+  "color": "border-brand-amber/20 bg-brand-amber/5",
+  "author": "Elena Rostova",
+  "role": "Senior Backend Automation Engineer",
+  "intro": "Manual data extraction from PDF invoices is a silent profit killer for modern agencies and SaaS companies. Here is how we build robust OCR parsing pipelines that actually handle real-world document messiness.",
+  "toc": [
+    "Preprocessing PDFs for Higher Accuracy",
+    "Extracting Data via Custom Tesseract Wrappers",
+    "Structuring and Syncing Output to Your Database"
+  ],
+  "contentHtml": "<p>Standard OCR engines fail when handed crooked scans, low-resolution PDFs, or inconsistent corporate layouts. To fix this, you need a deterministic preprocessing script before the document ever hits your OCR worker.</p><h2 id=\"preprocessing-pdfs-for-higher-accuracy\" class=\"text-lg font-bold text-white mt-4\">Preprocessing PDFs for Higher Accuracy</h2><p>Always convert incoming PDF files into high-DPI PNG formats using <b>Sharp</b> or GraphicsMagick before processing. Grayscale conversion and thresholding drastically improve character recognition rates for tabular line items.</p><ul><li>Convert multi-page PDFs into individual buffer images.</li><li>Apply adaptive thresholding to remove background artifacts.</li><li>Normalize contrast levels across varying brand color schemes.</li></ul><h2 id=\"extracting-data-via-custom-tesseract-wrappers\" class=\"text-lg font-bold text-white mt-4\">Extracting Data via Custom Tesseract Wrappers</h2><p>Feeding raw text output directly into your database is a recipe for silent data corruption. You must wrap your OCR execution in a parser that applies regular expressions specifically tailored for invoice fields like tax IDs, totals, and due dates.</p><div class=\"p-4 rounded-xl bg-zinc-950 border border-white/5 font-mono text-[12px] text-emerald-400 flex flex-col gap-1 mt-3\"><span>const { createWorker } = require('tesseract.js');</span><span>const worker = await createWorker('eng');</span><span>const ret = await worker.recognize('invoice-scan.png');</span><span>console.log(ret.data.text);</span><span>await worker.terminate();</span></div><h2 id=\"structuring-syncing-output-to-your-database\" class=\"text-lg font-bold text-white mt-4\">Structuring and Syncing Output to Your Database</h2><p>Once you capture the raw text block, map the extracted key-value pairs to a strict JSON schema before writing to PostgreSQL or MongoDB. Implement an audit flag for low-confidence parses so human operators can review anomalies in a custom admin dashboard.</p>"
+}
